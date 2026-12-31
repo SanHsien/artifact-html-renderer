@@ -1,0 +1,19 @@
+version: 2
+updates:
+  # fleet-waiver: freshness -- 純 Python 標準函式庫 CLI，無第三方依賴 manifest
+  # fleet-waiver: multi-commit -- 2026-12-31 自 ai-inbox 獨立建立，晚於艦隊一次性歷史壓縮
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Asia/Taipei"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "github-actions"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
